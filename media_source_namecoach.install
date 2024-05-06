@@ -11,7 +11,8 @@ use Drupal\Core\File\FileSystemInterface;
  * Implements hook_install().
  */
 function media_source_namecoach_install() {
-  $source = drupal_get_path('module', 'media_source_namecoach') . '/images/icons';
+  $modpath = \Drupal::service('extension.list.module')->getPath('media_source_namecoach');
+  $source = $modpath . '/images/icons';
   $destination = \Drupal::config('media.settings')->get('icon_base_uri');
   $file_system = \Drupal::service('file_system');
   $file_system->prepareDirectory($destination, FileSystemInterface::CREATE_DIRECTORY | FileSystemInterface::MODIFY_PERMISSIONS);
