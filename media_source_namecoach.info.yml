@@ -6,4 +6,4 @@ description: 'Media source and media type for the namecoach API.'
 name: 'Media Source NameCoach'
 package: Media
 type: module
-version: v1.4.5
+version: v1.4.6
