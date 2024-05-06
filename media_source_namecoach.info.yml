@@ -1,7 +1,9 @@
-name: Media Source NameCoach
-description: 'Media source and media type for the namecoach API.'
-type: module
-package: Media
-core_version_requirement: ^9 || ^10
+---
+core_version_requirement: '^9 || ^10'
 dependencies:
   - drupal:media
+description: 'Media source and media type for the namecoach API.'
+name: 'Media Source NameCoach'
+package: Media
+type: module
+version: v1.4.4
