@@ -11,3 +11,4 @@ dependencies:
   - drupal:media_library
   - drupal:node
   - drupal:path
+  - token:token

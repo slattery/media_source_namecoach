@@ -6,7 +6,8 @@
   "require": {
     "php": ">=8.3",
     "drupal/auto_entitylabel": "^3.4",
-    "drupal/core": "^11.5"
+    "drupal/core": "^11.5",
+    "drupal/token": "^1.15"
   },
   "suggest": {
     "drupal/views_bulk_operations": "Adds a bulk action that finds NameCoach records for profiles (^4.4)."

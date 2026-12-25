@@ -2,15 +2,16 @@
 
 /**
  * @file
- * Install, uninstall and update hooks for Media entity Namecoach module.
+ * Install and uninstall hooks for Media Source NameCoach.
  */
 
+use Drupal\Core\File\FileExists;
 use Drupal\Core\File\FileSystemInterface;
 
 /**
  * Implements hook_install().
  */
-function media_source_namecoach_install() {
+function media_source_namecoach_install(): void {
   $modpath = \Drupal::service('extension.list.module')->getPath('media_source_namecoach');
   $source = $modpath . '/images/icons';
   $destination = \Drupal::config('media.settings')->get('icon_base_uri');
@@ -26,7 +27,7 @@ function media_source_namecoach_install() {
     // referenced somewhere else. Since showing an error that it was not
     // possible to copy the files is also confusing, we silently do nothing.
     if (!file_exists($destination . DIRECTORY_SEPARATOR . $file->filename)) {
-      $file_system->copy($file->uri, $destination, FileSystemInterface::EXISTS_ERROR);
+      $file_system->copy($file->uri, $destination, FileExists::Error);
     }
   }
 }

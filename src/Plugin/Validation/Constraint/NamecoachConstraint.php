@@ -1,27 +1,32 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Drupal\media_source_namecoach\Plugin\Validation\Constraint;
 
-use Symfony\Component\Validator\Constraint;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\Core\Validation\Attribute\Constraint;
+use Symfony\Component\Validator\Attribute\HasNamedArguments;
+use Symfony\Component\Validator\Constraint as SymfonyConstraint;
 
 /**
-* Constraint for the Media fields in the Namecoach record.
-*
-* @Constraint(
-*      id = "namecoach",
-*      label = @Translation("Namecoach Constraint", context = "Validation"),
-* )
-*/
+ * Checks that a NameCoach participant with a recording exists.
+ */
+#[Constraint(
+  id: 'namecoach',
+  label: new TranslatableMarkup('Namecoach Constraint', [], ['context' => 'Validation']),
+)]
+class NamecoachConstraint extends SymfonyConstraint {
 
-class NamecoachConstraint extends Constraint {
-
-
-  public $noKeyMessage = 'No key provided for Namecoach lookup.';
-
-  public $noParticipantMessage = 'No Namecoach participant record found for @emailkey.';
-
-  public $noRecordingMessage = 'No Namecoach recording found for @emailkey.';
-
+  #[HasNamedArguments]
+  public function __construct(
+    mixed $options = NULL,
+    public string $noKeyMessage = 'No key provided for Namecoach lookup.',
+    public string $noRecordingMessage = 'No Namecoach recording found for @emailkey.',
+    ?array $groups = NULL,
+    mixed $payload = NULL,
+  ) {
+    parent::__construct($options, $groups, $payload);
+  }
 
 }
-
