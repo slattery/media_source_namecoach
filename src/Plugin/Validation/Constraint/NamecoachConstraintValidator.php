@@ -1,43 +1,38 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Drupal\media_source_namecoach\Plugin\Validation\Constraint;
 
+use Drupal\media\MediaInterface;
+use Drupal\media_source_namecoach\Plugin\media\Source\Namecoach;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
-use Drupal\media_source_namecoach\Plugin\media\Source\Namecoach;
-use Drupal\Core\Config\ConfigFactoryInterface;
 
+/**
+ * Validates the key of a NameCoach media item.
+ */
 class NamecoachConstraintValidator extends ConstraintValidator {
 
   /**
    * {@inheritdoc}
    */
-  public function validate($entity, Constraint $constraint) {
-
-    /** @var \Drupal\media\MediaInterface $media */
-    $media = $entity->getEntity();
-    /** @var Drupal\media_source_namecoach\Plugin\media\Source $source */
+  public function validate(mixed $value, Constraint $constraint): void {
+    assert($constraint instanceof NamecoachConstraint);
+    $media = $value->getEntity();
+    assert($media instanceof MediaInterface);
     $source = $media->getSource();
-    if (!($source instanceof Namecoach)) {
+    if (!$source instanceof Namecoach) {
       throw new \LogicException('Media source must implement Namecoach');
     }
 
-    $emailkey = $source->getSourceFieldValue($media);
-    // The URL may be NULL if the source field is empty, which is invalid input.
-    if (empty($emailkey)) {
+    $email = $source->getSourceFieldValue($media);
+    if (empty($email)) {
       $this->context->addViolation($constraint->noKeyMessage);
-      return;
     }
-
-    $recording = $source->getMetadata($media, 'recording_link');
-    if (empty($recording)) {
-      $this->context->addViolation($constraint->noRecordingMessage, [
-        '@emailkey' => $emailkey,
-      ]);
-      return;
+    elseif (empty($source->getMetadata($media, 'recording_link'))) {
+      $this->context->addViolation($constraint->noRecordingMessage, ['@emailkey' => $email]);
     }
   }
+
 }
-
-// close?  $fields[$media_field_name]->addConstraint('custom_media_constraint', ['key' => $key]);
-

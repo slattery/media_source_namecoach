@@ -1,0 +1,23 @@
+---
+label: 'Adding NameCoach recordings'
+top_level: true
+---
+{% set type_url = render_var(url('entity.media_type.edit_form', {'media_type': 'nc_remote'})) %}
+{% set add_url = render_var(url('entity.media.add_form', {'media_type': 'nc_remote'})) %}
+<h2>{% trans %}Goal{% endtrans %}</h2>
+<p>{% trans %}Show how people pronounce their names, with recordings from NameCoach.{% endtrans %}</p>
+<h2>{% trans %}Connecting to NameCoach{% endtrans %}</h2>
+<ol>
+  <li>{% trans %}Go to the settings of the <a href="{{ type_url }}">NameCoach media type</a>.{% endtrans %}</li>
+  <li>{% trans %}Enter your NameCoach API key, and save.{% endtrans %}</li>
+</ol>
+<h2>{% trans %}Adding a recording{% endtrans %}</h2>
+<ol>
+  <li>{% trans %}Go to <a href="{{ add_url }}">Add NameCoach</a>.{% endtrans %}</li>
+  <li>{% trans %}Enter the person's email address in the <em>NameCoach</em> field, and save. The other fields are filled in for you.{% endtrans %}</li>
+</ol>
+<p>{% trans %}The person needs a recording at NameCoach. If there is none, or NameCoach can't be reached, the media item is not saved. The log shows if NameCoach could not be reached.{% endtrans %}</p>
+<h2>{% trans %}Showing the recording{% endtrans %}</h2>
+<p>{% trans %}Use the <em>Namecoach Display</em> formatter for a field that refers to the media item. It can show a player, a player in an iframe, or a link to the person's NameCoach page.{% endtrans %}</p>
+<h2>{% trans %}Updating a recording{% endtrans %}</h2>
+<p>{% trans %}Media items keep the values they were saved with. To fetch a value again, empty its field and save the media item.{% endtrans %}</p>

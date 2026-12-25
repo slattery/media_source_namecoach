@@ -1,6 +1,15 @@
 {
   "name": "slattery/media_source_namecoach",
-  "description": "Media source and media type for the namecoach API.",
+  "description": "Media source and media type for the NameCoach API.",
   "type": "drupal-custom-module",
-  "license": "GPL-2.0-or-later"
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": ">=8.3",
+    "drupal/auto_entitylabel": "^3.4",
+    "drupal/core": "^11.5",
+    "drupal/token": "^1.15"
+  },
+  "suggest": {
+    "drupal/views_bulk_operations": "Adds a bulk action that finds NameCoach records for profiles (^4.4)."
+  }
 }

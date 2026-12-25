@@ -17,4 +17,3 @@ field.formatter.settings.namecoach_player:
     namecoach_format:
       type: string
       label: 'NameCoach Display'
-
