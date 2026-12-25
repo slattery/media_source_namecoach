@@ -1,9 +1,13 @@
----
-core_version_requirement: '^9 || ^10'
-dependencies:
-  - drupal:media
-description: 'Media source and media type for the namecoach API.'
 name: 'Media Source NameCoach'
-package: Media
 type: module
-version: v1.4.6
+description: 'Media source and media type for the NameCoach API.'
+package: Media
+version: v3.0.0
+core_version_requirement: ^11.5
+dependencies:
+  - auto_entitylabel:auto_entitylabel
+  - drupal:link
+  - drupal:media
+  - drupal:media_library
+  - drupal:node
+  - drupal:path

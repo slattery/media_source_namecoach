@@ -30,3 +30,12 @@ function media_source_namecoach_install() {
     }
   }
 }
+
+/**
+ * Implements hook_uninstall().
+ */
+function media_source_namecoach_uninstall(): void {
+  // Drupal does not delete these with the media type, and the module could not
+  // be installed again if they were still there.
+  \Drupal::configFactory()->getEditable('auto_entitylabel.settings.media.nc_remote')->delete();
+}
